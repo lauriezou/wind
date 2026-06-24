@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#03111e" />
+  <title>风机的未来｜能源运行系统</title>
+  <meta name="description" content="探索风机的未来：减少一次伤害，也警惕二次伤害。" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="intro-locked video-playing pre-system">
+  <div class="video-intro" id="videoIntro" aria-label="开场视频">
+    <video id="openingVideo" autoplay muted playsinline preload="auto">
+      <source src="video/开头.mp4" type="video/mp4" />
+    </video>
+    <div class="video-vignette"></div>
+    <div class="video-status"><i></i><span>系统影像载入中</span></div>
+    <button class="video-skip" id="skipVideo">跳过片头 <span>→</span></button>
+  </div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="ambientParticles" aria-hidden="true"></canvas>
+  <div class="aurora aurora-a" aria-hidden="true"></div>
+  <div class="aurora aurora-b" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="返回系统首页">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span><b>WIND / 2050</b><small>能源运行系统</small></span>
+    </a>
+    <nav class="system-nav" aria-label="主导航">
+      <button class="nav-link active" data-target="home">系统入口</button>
+      <button class="nav-link gated" data-target="explore" aria-disabled="true">路径模拟</button>
+      <button class="nav-link gated" data-target="converge" aria-disabled="true">系统结论</button>
+    </nav>
+    <div class="system-state"><span></span> SYSTEM ONLINE</div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <canvas class="cover-particles" id="coverParticles" aria-hidden="true"></canvas>
+      <div class="cover-shade" aria-hidden="true"></div>
+      <div class="cover-content">
+        <span class="cover-system">WIND BLADE LIFECYCLE · 2026</span>
+        <h1 class="glitch-title" data-text="叶落归谁">叶落归谁</h1>
+        <p>风机的来路与归途</p>
+        <button class="cover-start" id="startExperience"><span>启动系统</span><i>→</i></button>
+        <div class="cover-pulse"><span></span><b>等待指令</b></div>
+      </div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span>ENERGY SIMULATION · 01</span></div>
+        <h1>风机的<br><em>未来</em></h1>
+        <p class="hero-lead">风正在被转化为电。<br>你正在进入一个能源运行系统。</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="legacyStartExperience">启动系统 <span>↗</span></button>
+          <button class="text-btn" data-open="about">查看运行说明 <span>＋</span></button>
+        </div>
+        <div class="micro-stats" aria-label="系统关键信息">
+          <div><strong class="counter" data-to="20">0</strong><span>年<br>设计寿命</span></div>
+          <div><strong>2025</strong><span>年<br>退役潮开启</span></div>
+          <div><strong>2050</strong><span>年<br>闭环模拟节点</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="转动的风机与能源环">
+        <div class="orbit orbit-one"><span></span></div>
+        <div class="orbit orbit-two"><span></span></div>
+        <div class="energy-label label-one"><i></i> CLEAN ENERGY <b>87%</b></div>
+        <div class="energy-label label-two"><i></i> SYSTEM LOAD <b>STABLE</b></div>
+        <div class="turbine turbine-main">
+          <div class="tower"></div><div class="nacelle"></div>
+          <div class="rotor"><i></i><i></i><i></i><b></b></div>
+        </div>
+        <div class="turbine turbine-small">
+          <div class="tower"></div><div class="nacelle"></div>
+          <div class="rotor"><i></i><i></i><i></i><b></b></div>
+        </div>
+        <div class="terrain"><span></span><span></span><span></span></div>
+        <div class="scan-line"></div>
+      </div>
+
+      <button class="scroll-cue" data-target="explore"><span>CLICK START TO EXPLORE</span><i>→</i></button>
+    </section>
+
+    <section class="balance-section section" id="explore">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow"><span>DECISION NODE · 02</span></div>
+          <h2>检测到两个<br><em>优化路径</em></h2>
+        </div>
+        <p>每一台风机都有寿命终点——二十年。请选择系统运行方向，探索风机的未来。</p>
+      </div>
+
+      <div class="balance-stage reveal" id="balanceStage">
+        <img class="choice-art" src="assets/选择.jpg" alt="天平两端分别代表新能源成就与退役叶片责任的选择系统" />
+        <div class="balance-glow"></div>
+        <div class="scale" aria-hidden="true">
+          <div class="scale-beam"><span class="beam-light"></span></div>
+          <div class="scale-post"><i></i></div>
+          <div class="scale-base"></div>
+          <div class="scale-pan scale-left"><i></i></div>
+          <div class="scale-pan scale-right"><i></i></div>
+        </div>
+
+        <button class="route-card route-a" data-route="A">
+          <span class="route-index">PATH / A</span>
+          <span class="route-icon turbine-icon"><i></i><i></i><i></i><b></b></span>
+          <strong>我更关注<br>已经发生的奇迹</strong>
+          <span class="route-copy">先减少一次伤害，发展新能源</span>
+          <span class="route-tags"><i>能源安全</i><i>产业升级</i><i>绿色未来</i></span>
+          <span class="route-enter">进入路径 <b>→</b></span>
+        </button>
+
+        <button class="route-card route-b" data-route="B">
+          <span class="route-index">PATH / B</span>
+          <span class="route-icon recycle-icon">↻</span>
+          <strong>我更关注<br>正在承担的责任</strong>
+          <span class="route-copy">先减少二次伤害，不能让绿色变灰色</span>
+          <span class="route-tags"><i>退役回收</i><i>材料重生</i><i>循环闭环</i></span>
+          <span class="route-enter">进入路径 <b>→</b></span>
+        </button>
+
+        <div class="balance-core">
+          <span>脆弱的平衡</span>
+          <b>01</b><i>/ 02</i>
+        </div>
+      </div>
+    </section>
+
+    <section class="simulation section hidden" id="simulation" aria-live="polite">
+      <div class="sim-topbar">
+        <button class="back-btn" id="backToChoice">← 返回路径选择</button>
+        <div class="sim-route-title"><span id="routeCode">PATH / A</span><b id="routeName">减少一次伤害</b></div>
+        <div class="sim-status"><i></i><span id="simStatus">路线载入中</span></div>
+      </div>
+
+      <div class="sim-shell">
+        <aside class="chapter-nav" aria-label="章节导航">
+          <p>SIMULATION<br>PROGRESS</p>
+          <div id="chapterButtons"></div>
+          <span class="chapter-line"><i id="chapterProgress"></i></span>
+        </aside>
+
+        <div class="story-stack" id="storyStack"></div>
+      </div>
+    </section>
+
+    <section class="conclusion section locked" id="converge">
+      <div class="conclusion-grid">
+        <div class="conclusion-copy reveal">
+          <div class="eyebrow"><span>SYSTEM CONVERGENCE · 03</span></div>
+          <h2>不是二选一。<br><em>是两端都用力。</em></h2>
+          <p>两条路，你都看到了。看到了成就，也看到了代价。看到了行动，也看到了差距。</p>
+          <p>而中国已经走在用两条腿走路的路上了。不是停在原地想，是已经在往前走了。</p>
+          <blockquote>快不快，是下一个问题。<br>但方向没有错，脚步没有停。</blockquote>
+          <button class="primary-btn" id="restartExperience">返回路径选择 <span>↩</span></button>
+        </div>
+        <div class="cycle-viz reveal" aria-label="风机材料循环闭环">
+          <img class="convergence-art" src="assets/汇合系统.jpg" alt="两条路线汇合后的风机全生命周期协同系统" />
+          <div class="cycle-ring"><i></i><i></i><i></i></div>
+          <div class="cycle-center">
+            <span class="mini-turbine"><i></i><i></i><i></i><b></b></span>
+            <strong>每一步<br>都是进步</strong>
+          </div>
+          <div class="cycle-node n1"><b>01</b><span>退役风机</span></div>
+          <div class="cycle-node n2"><b>02</b><span>回收工厂</span></div>
+          <div class="cycle-node n3"><b>03</b><span>再生材料</span></div>
+          <div class="cycle-node n4"><b>04</b><span>新风机</span></div>
+        </div>
+      </div>
+      <div class="ending-film reveal" aria-label="风机未来结尾影像">
+        <video id="endingVideo" muted playsinline preload="metadata" poster="assets/汇合系统.jpg">
+          <source src="video/结尾.mp4" type="video/mp4" />
+        </video>
+        <div class="ending-film-glow" aria-hidden="true"></div>
+        <span>ENDING SEQUENCE · SYSTEM CONVERGENCE</span>
+      </div>
+      <footer><span>WIND / 2050</span><p>新能源不能停，方向没有错。</p><span>CN · 2026</span></footer>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><span id="modalTag">DATA MODULE</span><h3 id="modalTitle">数据模块</h3></div>
+        <button data-close aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
